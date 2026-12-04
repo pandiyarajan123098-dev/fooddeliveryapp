@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Award, ChefHat, Clock, ShieldCheck } from 'lucide-react';
+import { resolveAsset } from '../utils/formatters';
 
 export default function AboutPage() {
   return (
@@ -26,7 +27,7 @@ export default function AboutPage() {
         >
           <div>
             <img
-              src="/images/indian-butter-chicken.jpg"
+              src={resolveAsset('/images/indian-butter-chicken.jpg')}
               alt="Freshly plated Saffron & Flame Butter Chicken and Garlic Naan"
               style={{
                 borderRadius: 'var(--radius-lg)',

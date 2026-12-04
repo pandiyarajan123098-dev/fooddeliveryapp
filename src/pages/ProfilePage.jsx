@@ -4,7 +4,7 @@ import { Heart, LogOut, Package, Save, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
-import { formatINR, sanitizeText, validateIndianPhone } from '../utils/formatters';
+import { formatINR, resolveAsset, sanitizeText, validateIndianPhone } from '../utils/formatters';
 
 export default function ProfilePage() {
   const navigate = useNavigate();
@@ -224,7 +224,7 @@ export default function ProfilePage() {
                     }}
                   >
                     <img
-                      src={dish.images?.[0]}
+                      src={resolveAsset(dish.images?.[0])}
                       alt={dish.name}
                       style={{ width: 56, height: 56, borderRadius: 8, objectFit: 'cover' }}
                     />

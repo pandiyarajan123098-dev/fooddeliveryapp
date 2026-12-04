@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Eye, Heart, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { formatINR } from '../utils/formatters';
+import { formatINR, resolveAsset } from '../utils/formatters';
 import RatingStars from './RatingStars';
 import './FoodCard.css';
 
@@ -39,7 +39,7 @@ export default function FoodCard({ product }) {
       <div className="food-card-media">
         <Link to={`/food/${product.slug}`} aria-label={`View ${product.name}`}>
           <img
-            src={product.images?.[0] || '/images/hero-feast.jpg'}
+            src={resolveAsset(product.images?.[0])}
             alt={product.name}
             loading="lazy"
           />

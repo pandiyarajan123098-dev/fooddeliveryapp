@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Info, KeyRound, LogIn, UserPlus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { sanitizeText, validateEmail, validateIndianPhone } from '../utils/formatters';
+import { resolveAsset, sanitizeText, validateEmail, validateIndianPhone } from '../utils/formatters';
 import './AccountPage.css';
 
 export default function AccountPage() {
@@ -164,7 +164,7 @@ export default function AccountPage() {
         <div className="auth-shell">
           <div className="auth-visual">
             <img
-              src="/images/indian-biryani.jpg"
+              src={resolveAsset('/images/indian-biryani.jpg')}
               alt="Fresh Hyderabadi Saffron Dum Biryani from Saffron & Flame"
             />
             <div className="auth-visual-overlay">

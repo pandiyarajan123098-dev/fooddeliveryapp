@@ -12,6 +12,7 @@ import FoodCard from '../components/FoodCard';
 import RatingStars from '../components/RatingStars';
 import { useCatalog } from '../context/CatalogContext';
 import { SPECIAL_OFFERS, TESTIMONIALS } from '../data/foodCatalog';
+import { resolveAsset } from '../utils/formatters';
 import './HomePage.css';
 
 const WHY_CHOOSE_US = [
@@ -88,7 +89,7 @@ export default function HomePage() {
           <div className="hero-visual animate-fade-up">
             <div className="hero-image-frame">
               <img
-                src="/images/hero-feast.jpg"
+                src={resolveAsset('/images/hero-feast.jpg')}
                 alt="Gourmet double smash cheeseburger and wood-fired Margherita pizza"
               />
             </div>
@@ -126,7 +127,7 @@ export default function HomePage() {
                 to={`/menu?category=${encodeURIComponent(cat.name)}`}
                 className="category-chip-card"
               >
-                <img src={cat.image} alt={cat.name} loading="lazy" />
+                <img src={resolveAsset(cat.image)} alt={cat.name} loading="lazy" />
                 <div className="category-chip-name">{cat.name}</div>
               </Link>
             ))}
@@ -173,7 +174,7 @@ export default function HomePage() {
             {SPECIAL_OFFERS.map((offer) => (
               <article key={offer.id} className="offer-card">
                 <div className="offer-image-wrap">
-                  <img src={offer.image} alt={offer.title} loading="lazy" />
+                  <img src={resolveAsset(offer.image)} alt={offer.title} loading="lazy" />
                   <span className="offer-badge">{offer.badge}</span>
                 </div>
                 <div className="offer-body">

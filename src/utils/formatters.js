@@ -126,3 +126,11 @@ export function validateQuantity(qty) {
   return Number.isInteger(num) && num >= 1 && num <= 20;
 }
 
+export function resolveAsset(path) {
+  if (!path) return `${import.meta.env.BASE_URL || '/'}images/hero-feast.jpg`;
+  if (/^(https?:|data:|blob:)/i.test(path)) return path;
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  return `${normalizedBase}${path.replace(/^\/+/, '')}`;
+}
+

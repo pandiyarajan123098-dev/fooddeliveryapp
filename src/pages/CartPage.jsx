@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2 } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
-import { formatINR } from '../utils/formatters';
+import { formatINR, resolveAsset } from '../utils/formatters';
 import './CartPage.css';
 
 export default function CartPage() {
@@ -85,7 +85,7 @@ export default function CartPage() {
                 return (
                   <article key={item.itemKey} className="cart-item-card">
                     <Link to={`/food/${item.slug}`}>
-                      <img src={item.image} alt={item.name} className="cart-item-img" />
+                      <img src={resolveAsset(item.image)} alt={item.name} className="cart-item-img" />
                     </Link>
 
                     <div>

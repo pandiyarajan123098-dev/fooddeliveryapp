@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useCatalog } from '../context/CatalogContext';
 import { useToast } from '../context/ToastContext';
-import { calculateUnitPrice, formatINR, sanitizeText, validateQuantity } from '../utils/formatters';
+import { calculateUnitPrice, formatINR, resolveAsset, sanitizeText, validateQuantity } from '../utils/formatters';
 import './FoodDetailsPage.css';
 
 export default function FoodDetailsPage() {
@@ -164,7 +164,7 @@ export default function FoodDetailsPage() {
             <div className="details-gallery">
               <div className="details-main-img">
                 <img
-                  src={product.images?.[selectedImage] || product.images?.[0]}
+                  src={resolveAsset(product.images?.[selectedImage] || product.images?.[0])}
                   alt={`${product.name} view ${selectedImage + 1}`}
                 />
               </div>
@@ -178,7 +178,7 @@ export default function FoodDetailsPage() {
                       onClick={() => setSelectedImage(idx)}
                       aria-label={`View thumbnail ${idx + 1}`}
                     >
-                      <img src={img} alt={`${product.name} thumbnail ${idx + 1}`} />
+                      <img src={resolveAsset(img)} alt={`${product.name} thumbnail ${idx + 1}`} />
                     </button>
                   ))}
                 </div>

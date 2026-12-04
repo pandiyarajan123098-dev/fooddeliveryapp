@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useCatalog } from '../context/CatalogContext';
+import { resolveAsset } from '../utils/formatters';
 
 export default function CategoriesPage() {
   const { categories, products } = useCatalog();
@@ -48,7 +49,7 @@ export default function CategoriesPage() {
                 >
                   <div style={{ aspectRatio: '16 / 10', overflow: 'hidden' }}>
                     <img
-                      src={cat.image}
+                      src={resolveAsset(cat.image)}
                       alt={cat.name}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                       loading="lazy"
